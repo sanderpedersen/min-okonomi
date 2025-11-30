@@ -14,7 +14,7 @@
 			body {
 				font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 				background-color: #f5f1ed;
-				padding: 2rem 1rem;
+				padding: 0;
 			}
 
 			.container {
@@ -27,6 +27,7 @@
 				justify-content: space-between;
 				align-items: center;
 				margin-bottom: 2rem;
+				padding: 2rem 1rem 0 1rem;
 			}
 
 			.logo {
@@ -105,6 +106,7 @@
 				padding: 1.5rem;
 				border-radius: 16px;
 				margin-bottom: 2rem;
+				margin: 0 1rem 2rem 1rem;
 			}
 
 			.banner h2 {
@@ -121,6 +123,7 @@
 				display: flex;
 				flex-direction: column;
 				gap: 1rem;
+				padding: 0 1rem 2rem 1rem;
 			}
 
 			.feature-card {
@@ -236,6 +239,7 @@
 				gap: 1rem;
 				margin-bottom: 1.5rem;
 				border-bottom: 2px solid #e8e4e0;
+				padding: 0;
 			}
 
 			.tab {
@@ -262,6 +266,8 @@
 				display: flex;
 				align-items: flex-start;
 				gap: 1rem;
+				margin-left: 0;
+				margin-right: 0;
 			}
 
 			.tip-icon {
@@ -293,6 +299,8 @@
 				border-radius: 12px;
 				text-align: center;
 				color: #888;
+				margin-left: 0;
+				margin-right: 0;
 			}
 
 			.form-group {
@@ -303,6 +311,8 @@
 				display: flex;
 				flex-direction: column;
 				gap: 1rem;
+				margin-left: 0;
+				margin-right: 0;
 			}
 
 			.form-row {
@@ -353,6 +363,8 @@
 				display: flex;
 				justify-content: space-between;
 				align-items: center;
+				margin-left: 0;
+				margin-right: 0;
 			}
 
 			.transaction-info {
@@ -401,6 +413,285 @@
 			.tab-content.active {
 				display: block;
 			}
+
+			.month-selector {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				background-color: white;
+				padding: 1rem;
+				border-radius: 12px;
+				margin-bottom: 1.5rem;
+				gap: 1rem;
+			}
+
+			.month-selector button {
+				background-color: #f5f1ed;
+				border: none;
+				width: 40px;
+				height: 40px;
+				border-radius: 50%;
+				cursor: pointer;
+				font-size: 1.25rem;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.month-selector button:hover {
+				background-color: #e8e4e0;
+			}
+
+			.month-display {
+				font-size: 1.1rem;
+				font-weight: 600;
+				color: #333;
+				flex: 1;
+				text-align: center;
+			}
+
+			.stats-tabs {
+				display: flex;
+				gap: 1rem;
+				margin-bottom: 1.5rem;
+			}
+
+			.stats-tabs button {
+				flex: 1;
+				padding: 0.75rem;
+				background-color: white;
+				border: none;
+				border-radius: 12px;
+				cursor: pointer;
+				font-size: 0.95rem;
+				color: #999;
+				font-weight: 500;
+			}
+
+			.stats-tabs button.active {
+				background-color: #2d6a4f;
+				color: white;
+			}
+
+			.savings-card {
+				background-color: #2d6a4f;
+				color: white;
+				padding: 2rem;
+				border-radius: 16px;
+				margin-bottom: 1.5rem;
+			}
+
+			.savings-label {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				font-size: 0.95rem;
+				margin-bottom: 0.75rem;
+				opacity: 0.9;
+			}
+
+			.savings-percentage {
+				font-size: 3rem;
+				font-weight: 700;
+				margin-bottom: 0.5rem;
+				color: #ff6b6b;
+			}
+
+			.savings-info {
+				font-size: 0.9rem;
+				opacity: 0.9;
+				margin-bottom: 1rem;
+			}
+
+			.savings-tip {
+				background-color: rgba(255, 255, 255, 0.15);
+				padding: 1rem;
+				border-radius: 12px;
+				font-size: 0.9rem;
+			}
+
+			.savings-tip-title {
+				font-weight: 600;
+				margin-bottom: 0.25rem;
+			}
+
+			.stats-row {
+				display: flex;
+				gap: 1rem;
+				margin-bottom: 1rem;
+			}
+
+			.stat-card {
+				flex: 1;
+				background-color: white;
+				padding: 1.5rem;
+				border-radius: 12px;
+				text-align: center;
+			}
+
+			.stat-label {
+				font-size: 0.85rem;
+				color: #999;
+				margin-bottom: 0.5rem;
+			}
+
+			.stat-amount {
+				font-size: 1.5rem;
+				font-weight: 700;
+				color: #333;
+			}
+
+			.stat-amount.income {
+				color: #52d273;
+			}
+
+			.stat-amount.expense {
+				color: #ff6b6b;
+			}
+
+			.chart-container {
+				background-color: white;
+				padding: 1.5rem;
+				border-radius: 12px;
+				margin-bottom: 1rem;
+			}
+
+			.chart-title {
+				font-size: 1rem;
+				font-weight: 600;
+				color: #333;
+				margin-bottom: 1rem;
+			}
+
+			.chart-bar {
+				margin-bottom: 1.5rem;
+			}
+
+			.chart-label {
+				font-size: 0.85rem;
+				color: #999;
+				margin-bottom: 0.5rem;
+			}
+
+			.chart-bar-bg {
+				background-color: #e8e4e0;
+				height: 8px;
+				border-radius: 4px;
+				overflow: hidden;
+			}
+
+			.chart-bar-fill {
+				background-color: #2d6a4f;
+				height: 100%;
+				transition: width 0.3s;
+			}
+
+			/* Goals (Mål) styles */
+			.goal-add-btn {
+				display: block;
+				width: 100%;
+				background-color: #2d6a4f;
+				color: white;
+				padding: 1rem 1.25rem;
+				border-radius: 12px;
+				text-align: center;
+				font-weight: 700;
+				cursor: pointer;
+				margin-bottom: 1rem;
+			}
+
+			.goal-list {
+				display: flex;
+				flex-direction: column;
+				gap: 1rem;
+			}
+
+			.goal-card {
+				background-color: white;
+				padding: 1rem 1.25rem;
+				border-radius: 12px;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+			}
+
+			.goal-meta {
+				display: flex;
+				flex-direction: column;
+				gap: 0.25rem;
+			}
+
+			.goal-progress-bar {
+				margin-top: 0.5rem;
+				background: #f0efe9;
+				height: 10px;
+				border-radius: 999px;
+				overflow: hidden;
+			}
+
+			.goal-progress-fill {
+				height: 100%;
+				background: #2d6a4f;
+				transition: width 0.4s ease;
+			}
+
+				/* Lær om sparing - accordion styles */
+				.laer-banner {
+					background-color: #2d6a4f;
+					color: white;
+					padding: 1.25rem;
+					border-radius: 12px;
+					margin: 0 1rem 1.5rem 1rem;
+				}
+
+				.accordion {
+					display: flex;
+					flex-direction: column;
+					gap: 0.75rem;
+					margin: 0 1rem 2rem 1rem;
+				}
+
+				.accordion-item {
+					background: white;
+					border-radius: 12px;
+					overflow: hidden;
+					box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+				}
+
+				.accordion-header {
+					display: flex;
+					justify-content: space-between;
+					align-items: center;
+					padding: 1rem;
+					cursor: pointer;
+				}
+
+				.accordion-header h4 {
+					font-size: 1rem;
+					color: #333;
+					font-weight: 700;
+				}
+
+				.accordion-content {
+					padding: 0 1rem 1rem 1rem;
+					color: #666;
+					line-height: 1.6;
+					display: none;
+				}
+
+				.accordion-header .chev {
+					font-size: 1.25rem;
+					color: #999;
+					transition: transform 0.2s ease;
+				}
+
+				.accordion-item.open .accordion-content {
+					display: block;
+				}
+
+				.accordion-item.open .chev {
+					transform: rotate(90deg);
+				}
 		</style>
 	</head>
 	<body>
@@ -427,8 +718,6 @@
 								<rect x="3" y="16" width="3" height="5" fill="white"/>
 								<rect x="9" y="11" width="3" height="10" fill="white"/>
 								<rect x="15" y="6" width="3" height="15" fill="white"/>
-								<rect x="3" y="3" width="16" height="1.5" fill="white" opacity="0.5"/>
-								<rect x="2" y="21" width="18" height="1.5" fill="white" opacity="0.5"/>
 							</svg>
 						</div>
 						<div class="feature-content">
@@ -438,7 +727,7 @@
 						<div class="feature-arrow">›</div>
 					</div>
 
-					<div class="feature-card">
+					<div class="feature-card" onclick="showPage('statistikk')">
 						<div class="feature-icon">
 							<svg viewBox="0 0 24 24" fill="white" style="width: 70%; height: 70%;">
 								<path d="M3 13h2v8H3z"/>
@@ -455,7 +744,7 @@
 						<div class="feature-arrow">›</div>
 					</div>
 
-					<div class="feature-card">
+					<div class="feature-card" onclick="showPage('laer')">
 						<div class="feature-icon">
 							<svg viewBox="0 0 24 24" fill="white" style="width: 70%; height: 70%;">
 								<path d="M4 6h16v2H4zM4 10h16v2H4zM4 14h16v2H4zM4 18h16v2H4z"/>
@@ -483,11 +772,64 @@
 						<div class="feature-arrow">›</div>
 					</div>
 				</div>
+
+				<!-- Lær om sparing Page -->
+				<div class="page" id="laer-page" style="padding: 1rem;">
+					<div class="page-header" style="gap: 1rem; margin-bottom: 1rem; justify-content: space-between;">
+						<button class="back-btn" onclick="showPage('home')">←</button>
+						<div class="page-title">
+							<div class="page-icon">
+								<svg viewBox="0 0 24 24" fill="white" style="width: 100%; height: 100%;">
+									<path d="M4 6h16v2H4zM4 10h16v2H4zM4 14h16v2H4zM4 18h16v2H4z"/>
+								</svg>
+							</div>
+							<span style="color: #333; font-size: 1.25rem; font-weight: 600;">Lær om sparing</span>
+						</div>
+						<div style="width: 48px;"></div>
+					</div>
+
+					<div class="laer-banner">
+						<h3>Lær hvordan du sparer smartere</h3>
+						<p>Her finner du korte forklaringer og tips som hjelper deg med å bygge gode sparevaner — delt opp i temaer du kan åpne og lese mer om.</p>
+					</div>
+
+					<div class="accordion" id="laer-accordion">
+						<div class="accordion-item" data-key="1">
+							<div class="accordion-header" onclick="toggleAccordion(event, this)">
+								<h4>Bli kjent med budsjett</h4>
+								<div class="chev">›</div>
+							</div>
+							<div class="accordion-content">
+								<p>Et enkelt budsjett hjelper deg å se hvor pengene går og hvor mye du kan spare hver måned. Start med å skrive opp inntekter og faste utgifter, så ser du hva som er igjen til sparing.</p>
+							</div>
+						</div>
+
+						<div class="accordion-item" data-key="2">
+							<div class="accordion-header" onclick="toggleAccordion(event, this)">
+								<h4>Sett realistiske sparemål</h4>
+								<div class="chev">›</div>
+							</div>
+							<div class="accordion-content">
+								<p>Del opp store mål i mindre delmål, måned for måned. Det gjør det lettere å følge fremgangen og justere innsatsen ved behov.</p>
+							</div>
+						</div>
+
+						<div class="accordion-item" data-key="3">
+							<div class="accordion-header" onclick="toggleAccordion(event, this)">
+								<h4>Automatiser sparing</h4>
+								<div class="chev">›</div>
+							</div>
+							<div class="accordion-content">
+								<p>Sett opp fast overføring til en sparekonto rett etter lønningsdag. Da betaler du deg selv først, og sparing blir en vane.</p>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
 
 			<!-- Regneark Page -->
-			<div class="page" id="regneark-page">
-				<div class="page-header">
+			<div class="page" id="regneark-page" style="padding: 1rem;">
+				<div class="page-header" style="gap: 1rem; margin-bottom: 1.5rem; justify-content: space-between;">
 					<button class="back-btn" onclick="showPage('home')">←</button>
 					<div class="page-title">
 						<div class="page-icon">
@@ -495,13 +837,19 @@
 								<rect x="3" y="16" width="3" height="5" fill="white"/>
 								<rect x="9" y="11" width="3" height="10" fill="white"/>
 								<rect x="15" y="6" width="3" height="15" fill="white"/>
-								<rect x="3" y="3" width="16" height="1.5" fill="white" opacity="0.5"/>
-								<rect x="2" y="21" width="18" height="1.5" fill="white" opacity="0.5"/>
 							</svg>
 						</div>
-						<span>Regneark</span>
+						<span style="color: #333; font-size: 1.25rem; font-weight: 600;">Regneark</span>
 					</div>
-					<div class="page-icon" style="background-color: #e8e4e0; color: #888;">📊</div>
+					<div class="page-icon" style="background-color: #e8e4e0; color: #888;">
+						<svg viewBox="0 0 24 24" fill="currentColor" style="width: 70%; height: 70%;">
+							<path d="M3 13h2v8H3z"/>
+							<path d="M7 6h2v15H7z"/>
+							<path d="M11 9h2v12h-2z"/>
+							<path d="M15 3h2v18h-2z"/>
+							<path d="M19 7h2v14h-2z"/>
+						</svg>
+					</div>
 				</div>
 
 				<div class="balance-card">
@@ -570,6 +918,91 @@
 					<div id="utgifter-transactions" class="transactions-list">
 						<div class="empty-state">
 							<p>Ingen utgifter ennå</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Statistikk Page -->
+			<div class="page" id="statistikk-page" style="padding: 1rem;">
+				<div class="page-header" style="gap: 1rem; margin-bottom: 1.5rem; justify-content: space-between;">
+					<button class="back-btn" onclick="showPage('home')">←</button>
+					<div class="page-title">
+						<div class="page-icon">
+							<svg viewBox="0 0 24 24" fill="white" style="width: 100%; height: 100%;">
+								<path d="M3 13h2v8H3z"/>
+								<path d="M7 6h2v15H7z"/>
+								<path d="M11 9h2v12h-2z"/>
+								<path d="M15 3h2v18h-2z"/>
+								<path d="M19 7h2v14h-2z"/>
+							</svg>
+						</div>
+						<span style="color: #333; font-size: 1.25rem; font-weight: 600;">Statistikk</span>
+					</div>
+					<div style="width: 48px;"></div>
+				</div>
+
+				<div class="month-selector">
+					<button onclick="changeMonth(-1)">‹</button>
+					<div class="month-display" id="month-display">November 2025</div>
+					<button onclick="changeMonth(1)">›</button>
+				</div>
+
+				<div class="stats-tabs">
+					<button class="active" onclick="switchStatsTab('oversikt', this)">Oversikt</button>
+					<button onclick="switchStatsTab('utgifter', this)">Utgifter</button>
+					<button onclick="switchStatsTab('mål', this)">Mål</button>
+				</div>
+
+				<div id="oversikt-stats" class="stats-tab-content active">
+					<div class="savings-card">
+						<div class="savings-label">
+							<span>🎯</span>
+							<span>Din sparerate</span>
+						</div>
+						<div class="savings-percentage" id="savings-percentage">0%</div>
+						<div class="savings-info" id="savings-info">av inntekt</div>
+						<div style="margin-bottom: 1rem; font-size: 0.9rem;">— <span id="savings-amount">+0 kr</span> fra forrige måned</div>
+						<div class="savings-tip">
+							<div class="savings-tip-title">Ingen sparing 😔</div>
+							<div>Prøv å spare minst 20% av inntekten for å bygge økonomisk trygghet.</div>
+						</div>
+					</div>
+
+					<div class="stats-row">
+						<div class="stat-card">
+							<div class="stat-label">Inntekter</div>
+							<div class="stat-amount income" id="stats-income">+0 kr</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-label">Utgifter</div>
+							<div class="stat-amount expense" id="stats-expense">-0 kr</div>
+						</div>
+					</div>
+
+					<div class="chart-container">
+						<div class="chart-title">Siste 6 måneder</div>
+						<div id="chart-months"></div>
+					</div>
+				</div>
+
+				<div id="utgifter-stats" class="stats-tab-content">
+					<div class="chart-container">
+						<div class="chart-title">Utgifter etter kategori</div>
+						<div style="color: #999; text-align: center; padding: 2rem;">Ingen utgiftsdata ennå</div>
+					</div>
+				</div>
+
+				<div id="mål-stats" class="stats-tab-content">
+					<!-- Goals page: distinct layout and styles -->
+					<div class="chart-container goals-page">
+						<button class="goal-add-btn" onclick="openAddGoalModal()">+ Legg til sparemål</button>
+
+						<div class="goal-list" id="goal-list">
+							<div class="empty-state">
+								<h3>Ingen sparemål ennå</h3>
+								<p>Trykk på "Legg til sparemål" for å opprette ditt første sparemål.</p>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -712,6 +1145,223 @@
 				document.getElementById(pageName + '-page').classList.add('active');
 				if (pageName === 'regneark') {
 					updateDisplay();
+				}
+			}
+
+			function switchTab(tabName, element) {
+				const tabs = document.querySelectorAll('.tab');
+				tabs.forEach(tab => tab.classList.remove('active'));
+				element.classList.add('active');
+
+				const contents = document.querySelectorAll('.tab-content');
+				contents.forEach(content => content.classList.remove('active'));
+				document.getElementById(tabName + '-tab').classList.add('active');
+			}
+
+			// Initialiser på load
+			window.addEventListener('load', updateDisplay);
+
+			// Statistikk side
+			let currentMonth = new Date();
+
+			function changeMonth(direction) {
+				currentMonth.setMonth(currentMonth.getMonth() + direction);
+				updateMonthDisplay();
+				updateStatsDisplay();
+			}
+
+			function updateMonthDisplay() {
+				const monthNames = ['Januar', 'Februar', 'Mars', 'April', 'Mai', 'Juni', 
+					'Juli', 'August', 'September', 'Oktober', 'November', 'Desember'];
+				const month = monthNames[currentMonth.getMonth()];
+				const year = currentMonth.getFullYear();
+				document.getElementById('month-display').textContent = month + ' ' + year;
+			}
+
+			function switchStatsTab(tabName, element) {
+				const tabs = document.querySelectorAll('.stats-tabs button');
+				tabs.forEach(tab => tab.classList.remove('active'));
+				element.classList.add('active');
+
+				const contents = document.querySelectorAll('.stats-tab-content');
+				contents.forEach(content => content.classList.remove('active'));
+				document.getElementById(tabName + '-stats').classList.add('active');
+
+				// If Mål tab selected, mark parent to style as a goals page
+				const statsPage = document.getElementById('statistikk-page');
+				if (tabName === 'mål') {
+					statsPage.classList.add('goals-active');
+					renderGoals();
+				} else {
+					statsPage.classList.remove('goals-active');
+				}
+			}
+
+			function updateStatsDisplay() {
+				const transactions = getTransactions();
+				const currentYear = currentMonth.getFullYear();
+				const currentMonthNum = currentMonth.getMonth();
+
+				// Filter transaksjoner for denne måneden
+				const monthTransactions = {
+					income: transactions.income.filter(t => {
+						const tDate = new Date(t.date);
+						return tDate.getMonth() === currentMonthNum && tDate.getFullYear() === currentYear;
+					}),
+					expenses: transactions.expenses.filter(t => {
+						const tDate = new Date(t.date);
+						return tDate.getMonth() === currentMonthNum && tDate.getFullYear() === currentYear;
+					})
+				};
+
+				const totalIncome = monthTransactions.income.reduce((sum, t) => sum + t.amount, 0);
+				const totalExpenses = monthTransactions.expenses.reduce((sum, t) => sum + t.amount, 0);
+				const savings = totalIncome - totalExpenses;
+				const savingsRate = totalIncome > 0 ? Math.round((savings / totalIncome) * 100) : 0;
+
+				document.getElementById('stats-income').textContent = '+' + totalIncome + ' kr';
+				document.getElementById('stats-expense').textContent = '-' + totalExpenses + ' kr';
+				document.getElementById('savings-percentage').textContent = savingsRate + '%';
+				document.getElementById('savings-info').textContent = 'av inntekt';
+				document.getElementById('savings-amount').textContent = (savings >= 0 ? '+' : '') + savings + ' kr fra forrige måned';
+
+				// Generer chart for siste 6 måneder
+				generateChart();
+			}
+
+			function openAddGoalModal() {
+				// simple prompt-based modal (can replace with real modal later)
+				const name = prompt('Navn på sparemål (f.eks. Ny iPhone)');
+				if (!name) return;
+				const target = parseFloat(prompt('Målbeløp i kr', '1000')) || 0;
+				addGoal({ name, target, saved: 0, id: Date.now() });
+			}
+
+			function getGoals() {
+				const raw = localStorage.getItem('goals');
+				return raw ? JSON.parse(raw) : [];
+			}
+
+			function saveGoals(goals) {
+				localStorage.setItem('goals', JSON.stringify(goals));
+			}
+
+			function addGoal(goal) {
+				const goals = getGoals();
+				goals.push(goal);
+				saveGoals(goals);
+				renderGoals();
+			}
+
+			function renderGoals() {
+				const list = document.getElementById('goal-list');
+				if (!list) return;
+				const goals = getGoals();
+					list.innerHTML = '';
+					if (goals.length === 0) {
+						list.innerHTML = `
+							<div class="empty-state">
+								<h3>Ingen sparemål ennå</h3>
+								<p>Trykk på "Legg til sparemål" for å opprette ditt første sparemål.</p>
+							</div>
+						`;
+						return;
+					}
+				goals.forEach(g => {
+					const percent = g.target > 0 ? Math.round((g.saved / g.target) * 100) : 0;
+					const card = document.createElement('div');
+					card.className = 'goal-card';
+					card.innerHTML = `
+						<div style="display:flex;align-items:center;gap:0.75rem;">
+							<div style="width:44px;height:44px;border-radius:8px;background:#e8e4e0;display:flex;align-items:center;justify-content:center">🎯</div>
+							<div class="goal-meta">
+								<div style="font-weight:700;color:#2d6a4f">${g.name}</div>
+								<div style="font-size:0.9rem;color:#999">Spart: ${g.saved} kr</div>
+								<div class="goal-progress-bar"><div class="goal-progress-fill" style="width:${percent}%"></div></div>
+							</div>
+						</div>
+						<div style="text-align:right;min-width:76px">
+							<div style="font-weight:700;color:#2d6a4f">${percent}%</div>
+							<div style="font-size:0.9rem;color:#999">Mål: ${g.target} kr</div>
+						</div>
+					`;
+					list.appendChild(card);
+				});
+			}
+
+			function generateChart() {
+				const transactions = getTransactions();
+				const chartContainer = document.getElementById('chart-months');
+				let maxAmount = 0;
+				const months = [];
+
+				// Finn siste 6 måneder
+				for (let i = 5; i >= 0; i--) {
+					const date = new Date(currentMonth);
+					date.setMonth(date.getMonth() - i);
+					months.push({
+						date: date,
+						income: 0,
+						expenses: 0
+					});
+				}
+
+				// Beregn inntekter og utgifter for hver måned
+				months.forEach(month => {
+					transactions.income.forEach(t => {
+						const tDate = new Date(t.date);
+						if (tDate.getMonth() === month.date.getMonth() && tDate.getFullYear() === month.date.getFullYear()) {
+							month.income += t.amount;
+						}
+					});
+					transactions.expenses.forEach(t => {
+						const tDate = new Date(t.date);
+						if (tDate.getMonth() === month.date.getMonth() && tDate.getFullYear() === month.date.getFullYear()) {
+							month.expenses += t.amount;
+						}
+					});
+					maxAmount = Math.max(maxAmount, month.income, month.expenses);
+				});
+
+				// Render chart
+				const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Des'];
+				chartContainer.innerHTML = months.map(month => {
+					const barWidth = maxAmount > 0 ? (month.income / maxAmount) * 100 : 0;
+					return `
+						<div class="chart-bar">
+							<div class="chart-label">${monthNames[month.date.getMonth()]}</div>
+							<div class="chart-bar-bg">
+								<div class="chart-bar-fill" style="width: ${barWidth}%"></div>
+							</div>
+						</div>
+					`;
+				}).join('');
+			}
+
+			function toggleAccordion(event, header) {
+				const item = header.closest('.accordion-item');
+				if (!item) return;
+				const isOpen = item.classList.toggle('open');
+				// if you want only one open at a time, uncomment below
+				// if (isOpen) { document.querySelectorAll('#laer-accordion .accordion-item').forEach(i => { if (i !== item) i.classList.remove('open'); }); }
+			}
+
+			function initLaerPage() {
+				const items = document.querySelectorAll('#laer-accordion .accordion-item');
+				items.forEach(i => i.classList.remove('open'));
+			}
+
+			function showPage(pageName) {
+				const pages = document.querySelectorAll('.page');
+				pages.forEach(page => page.classList.remove('active'));
+				document.getElementById(pageName + '-page').classList.add('active');
+				if (pageName === 'regneark') {
+					updateDisplay();
+				} else if (pageName === 'statistikk') {
+					updateMonthDisplay();
+					updateStatsDisplay();
+				} else if (pageName === 'laer') {
+					initLaerPage();
 				}
 			}
 
