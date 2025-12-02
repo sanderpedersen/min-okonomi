@@ -611,14 +611,12 @@
 				opacity: 0.9;
 			}
 
-			.savings-percentage {
-				font-size: 3rem;
-				font-weight: 700;
-				margin-bottom: 0.5rem;
-				color: #ff6b6b;
-			}
-
-			.savings-info {
+		.savings-percentage {
+			font-size: 3rem;
+			font-weight: 700;
+			margin-bottom: 0.5rem;
+			color: white;
+		}			.savings-info {
 				font-size: 0.9rem;
 				opacity: 0.9;
 				margin-bottom: 1rem;
@@ -1181,7 +1179,7 @@
 				<div id="utgifter-stats" class="stats-tab-content">
 					<div class="chart-container">
 						<div class="chart-title">Utgifter etter kategori</div>
-						<div style="color: #999; text-align: center; padding: 2rem;">Ingen utgiftsdata ennå</div>
+						<div id="expense-categories"></div>
 					</div>
 				</div>
 
@@ -1209,7 +1207,37 @@
 			// localStorage funktioner
 			function getTransactions() {
 				const data = localStorage.getItem('transactions');
-				return data ? JSON.parse(data) : { income: [], expenses: [] };
+				if (!data) return { income: [], expenses: [] };
+				
+				const transactions = JSON.parse(data);
+				
+				// Migrer gamle datoer fra norsk format til ISO
+				const migrateDate = (dateStr) => {
+					// Hvis det allerede er ISO format, returner som det er
+					if (dateStr.includes('T')) return dateStr;
+					
+					// Konverter norsk dato (2.12.2025) til ISO
+					const parts = dateStr.split('.');
+					if (parts.length === 3) {
+						const day = parts[0].padStart(2, '0');
+						const month = parts[1].padStart(2, '0');
+						const year = parts[2];
+						return new Date(`${year}-${month}-${day}`).toISOString();
+					}
+					return dateStr;
+				};
+				
+				transactions.income = transactions.income.map(t => ({
+					...t,
+					date: migrateDate(t.date)
+				}));
+				
+				transactions.expenses = transactions.expenses.map(t => ({
+					...t,
+					date: migrateDate(t.date)
+				}));
+				
+				return transactions;
 			}
 
 			function saveTransactions(data) {
@@ -1226,44 +1254,39 @@
 					return;
 				}
 
-				const transactions = getTransactions();
-				transactions.income.push({
-					id: Date.now(),
-					name: name,
-					amount: amount,
-					date: new Date().toLocaleDateString('nb-NO')
-				});
-
-				saveTransactions(transactions);
+			const transactions = getTransactions();
+			transactions.income.push({
+				id: Date.now(),
+				name: name,
+				amount: amount,
+				date: new Date().toISOString()
+			});				saveTransactions(transactions);
 
 				document.getElementById('income-name').value = '';
 				document.getElementById('income-amount').value = '';
 			}
 
-			function addExpense() {
-				const name = document.getElementById('expense-name').value.trim();
-				const amount = parseFloat(document.getElementById('expense-amount').value);
+		function addExpense() {
+			const name = document.getElementById('expense-name').value.trim();
+			const amount = parseFloat(document.getElementById('expense-amount').value);
 
-				if (!name || !amount || amount <= 0) {
-					alert('Vennligst fyll inn alle felt med gyldig beløp');
-					return;
-				}
+			if (!name || !amount || amount <= 0) {
+				alert('Vennligst fyll inn alle felt med gyldig beløp');
+				return;
+			}
 
-				const transactions = getTransactions();
-				transactions.expenses.push({
-					id: Date.now(),
-					name: name,
-					amount: amount,
-					date: new Date().toLocaleDateString('nb-NO')
-				});
-
-				saveTransactions(transactions);
+		const transactions = getTransactions();
+		transactions.expenses.push({
+			id: Date.now(),
+			name: name,
+			amount: amount,
+			category: null,
+			date: new Date().toISOString()
+		});				saveTransactions(transactions);
 
 				document.getElementById('expense-name').value = '';
 				document.getElementById('expense-amount').value = '';
-			}
-
-			function deleteTransaction(type, id) {
+			}			function deleteTransaction(type, id) {
 				const transactions = getTransactions();
 				transactions[type] = transactions[type].filter(t => t.id !== id);
 				saveTransactions(transactions);
@@ -1298,7 +1321,7 @@
 					<div class="transaction-item">
 						<div class="transaction-info">
 							<div class="transaction-name">${item.name}</div>
-							<div style="font-size: 0.85rem; color: #999;">${item.date}</div>
+							<div style="font-size: 0.85rem; color: #999;">${new Date(item.date).toLocaleDateString('nb-NO')}</div>
 						</div>
 						<div class="transaction-amount ${type === 'inntekter' ? 'income' : 'expense'}">
 							${type === 'inntekter' ? '+' : '-'}${formatNumber(item.amount)} kr
@@ -1329,7 +1352,7 @@
 					<div class="transaction-item">
 						<div class="transaction-info">
 							<div class="transaction-name">${item.name}</div>
-							<div style="font-size: 0.85rem; color: #999;">${item.date}</div>
+							<div style="font-size: 0.85rem; color: #999;">${new Date(item.date).toLocaleDateString('nb-NO')}</div>
 						</div>
 						<div class="transaction-amount ${item.type === 'income' ? 'income' : 'expense'}">
 							${item.type === 'income' ? '+' : '-'}${formatNumber(item.amount)} kr
@@ -1397,6 +1420,10 @@
 				const currentYear = currentMonth.getFullYear();
 				const currentMonthNum = currentMonth.getMonth();
 
+				console.log('UpdateStatsDisplay called');
+				console.log('Current month:', currentMonthNum, 'Year:', currentYear);
+				console.log('All transactions:', transactions);
+
 				// Filter transaksjoner for denne måneden
 				const monthTransactions = {
 					income: transactions.income.filter(t => {
@@ -1409,36 +1436,208 @@
 					})
 				};
 
-				const totalIncome = monthTransactions.income.reduce((sum, t) => sum + t.amount, 0);
-				const totalExpenses = monthTransactions.expenses.reduce((sum, t) => sum + t.amount, 0);
-				const savings = totalIncome - totalExpenses;
-				const savingsRate = totalIncome > 0 ? Math.round((savings / totalIncome) * 100) : 0;
+			const totalIncome = monthTransactions.income.reduce((sum, t) => sum + t.amount, 0);
+			const totalExpenses = monthTransactions.expenses.reduce((sum, t) => sum + t.amount, 0);
+			const savings = totalIncome - totalExpenses;
+			const savingsRate = totalIncome > 0 ? Math.round((savings / totalIncome) * 100) : 0;
 
-				document.getElementById('stats-income').textContent = '+' + formatNumber(totalIncome) + ' kr';
-				document.getElementById('stats-expense').textContent = '-' + formatNumber(totalExpenses) + ' kr';
-				document.getElementById('savings-percentage').textContent = savingsRate + '%';
-				document.getElementById('savings-info').textContent = 'av inntekt';
-				document.getElementById('savings-amount').textContent = (savings >= 0 ? '+' : '') + formatNumber(savings) + ' kr fra forrige måned';
-
-				// Generer chart for siste 6 måneder
-				generateChart();
+			document.getElementById('stats-income').textContent = '+' + formatNumber(totalIncome) + ' kr';
+			document.getElementById('stats-expense').textContent = '-' + formatNumber(totalExpenses) + ' kr';
+			
+			const savingsPercentageEl = document.getElementById('savings-percentage');
+			console.log('Savings percentage element:', savingsPercentageEl);
+			console.log('Savings rate:', savingsRate);
+			console.log('Savings amount:', savings);
+			
+			if (savingsPercentageEl) {
+				savingsPercentageEl.textContent = savingsRate + '%';
 			}
-
-			function openAddGoalModal() {
-				// simple prompt-based modal (can replace with real modal later)
-				const name = prompt('Navn på sparemål (f.eks. Ny iPhone)');
-				if (!name) return;
-				const target = parseFloat(prompt('Målbeløp i kr', '1000')) || 0;
-				addGoal({ name, target, saved: 0, id: Date.now() });
+			
+			// Endre bakgrunnsfarge på savings-card basert på om det er pluss eller minus
+			const savingsCard = document.querySelector('.savings-card');
+			if (savingsCard) {
+				if (savings > 0) {
+					savingsCard.style.backgroundColor = '#2d6a4f'; // Grønn
+				} else if (savings < 0) {
+					savingsCard.style.backgroundColor = '#ff6b6b'; // Rød
+				} else {
+					savingsCard.style.backgroundColor = '#2d6a4f'; // Grønn (også når 0)
+				}
 			}
+			
+			document.getElementById('savings-info').textContent = 'av inntekt';
+			document.getElementById('savings-amount').textContent = (savings >= 0 ? '+' : '') + formatNumber(savings) + ' kr fra forrige måned';
 
-			function getGoals() {
+			// Generer chart for siste 6 måneder
+			generateChart();
+			
+			// Generer kategoristatistikk
+			generateExpenseCategories(monthTransactions.expenses);
+		}
+
+	function generateExpenseCategories(expenses) {
+		const container = document.getElementById('expense-categories');
+		if (!container) return;
+		
+		if (expenses.length === 0) {
+			container.innerHTML = '<div style="color: #999; text-align: center; padding: 2rem;">Ingen utgifter denne måneden</div>';
+			return;
+		}
+		
+		// Emojis for kategorier
+		const emojis = {
+			'Mat': '🍔',
+			'Transport': '🚗',
+			'Bolig': '🏠',
+			'Abonnement': '📱',
+			'Fritid': '🎮',
+			'Klær': '👕',
+			'Helse': '💊',
+			'Reise': '✈️',
+			'Shopping': '🛍️',
+			'Gave': '🎁',
+			'Annet': '📦'
+		};
+		
+		const categoryOptions = Object.keys(emojis).map(cat => 
+			`<option value="${cat}">${emojis[cat]} ${cat}</option>`
+		).join('');
+		
+		// Vis liste over alle utgifter med kategorivelger
+		container.innerHTML = '<div style="margin-bottom: 1.5rem;"><h3 style="margin-bottom: 1rem; color: #333;">Sett kategorier på utgiftene dine</h3></div>' + 
+			expenses.map(exp => `
+				<div style="background: white; border-radius: 12px; padding: 1rem; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+					<div style="flex: 1;">
+						<div style="font-weight: 600; color: #333; margin-bottom: 0.25rem;">${exp.name}</div>
+						<div style="color: #ff6b6b; font-weight: 700;">${formatNumber(exp.amount)} kr</div>
+					</div>
+					<select onchange="updateExpenseCategory(${exp.id}, this.value)" style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 8px; font-size: 0.9rem;">
+						<option value="">Velg kategori</option>
+						${categoryOptions}
+					</select>
+				</div>
+			`).join('') +
+			'<button onclick="showCategorySummary()" style="width: 100%; padding: 1rem; background: #2d6a4f; color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 1rem;">Vis sammendrag</button>';
+		
+		// Sett valgte kategorier
+		expenses.forEach(exp => {
+			const select = container.querySelector(`select[onchange*="${exp.id}"]`);
+			if (select && exp.category) {
+				select.value = exp.category;
+			}
+		});
+	}
+	
+	function updateExpenseCategory(expenseId, category) {
+		const transactions = getTransactions();
+		const expense = transactions.expenses.find(e => e.id === expenseId);
+		if (expense) {
+			expense.category = category;
+			saveTransactions(transactions);
+		}
+	}
+	
+	function showCategorySummary() {
+		const transactions = getTransactions();
+		const currentYear = currentMonth.getFullYear();
+		const currentMonthNum = currentMonth.getMonth();
+		
+		const monthExpenses = transactions.expenses.filter(t => {
+			const tDate = new Date(t.date);
+			return tDate.getMonth() === currentMonthNum && tDate.getFullYear() === currentYear;
+		});
+		
+		// Grupper utgifter etter kategori
+		const categories = {};
+		let total = 0;
+		
+		monthExpenses.forEach(exp => {
+			const cat = exp.category || 'Ukategorisert';
+			if (!categories[cat]) {
+				categories[cat] = 0;
+			}
+			categories[cat] += exp.amount;
+			total += exp.amount;
+		});
+		
+		// Sorter kategorier etter beløp
+		const sortedCategories = Object.entries(categories).sort((a, b) => b[1] - a[1]);
+		
+		// Emojis for kategorier
+		const emojis = {
+			'Mat': '🍔',
+			'Transport': '🚗',
+			'Bolig': '🏠',
+			'Abonnement': '📱',
+			'Fritid': '🎮',
+			'Klær': '👕',
+			'Helse': '💊',
+			'Reise': '✈️',
+			'Shopping': '🛍️',
+			'Gave': '🎁',
+			'Annet': '📦',
+			'Ukategorisert': '❓'
+		};
+		
+		const container = document.getElementById('expense-categories');
+		container.innerHTML = '<div style="margin-bottom: 1rem;"><button onclick="updateStatsDisplay()" style="padding: 0.5rem 1rem; background: white; border: 1px solid #ddd; border-radius: 8px; cursor: pointer;">← Tilbake til kategorisering</button></div>' +
+			'<div style="margin-bottom: 1.5rem;"><h3 style="margin: 0; color: #333;">Sammendrag per kategori</h3></div>' +
+			sortedCategories.map(([category, amount]) => {
+				const percentage = total > 0 ? Math.round((amount / total) * 100) : 0;
+				return `
+					<div style="background: white; border-radius: 12px; padding: 1rem; margin-bottom: 0.75rem;">
+						<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+							<div style="display: flex; align-items: center; gap: 0.5rem;">
+								<span style="font-size: 1.5rem;">${emojis[category] || '📦'}</span>
+								<span style="font-weight: 600; color: #333;">${category}</span>
+							</div>
+							<div style="text-align: right;">
+								<div style="font-weight: 700; color: #ff6b6b;">${formatNumber(amount)} kr</div>
+								<div style="font-size: 0.85rem; color: #999;">${percentage}%</div>
+							</div>
+						</div>
+						<div style="background: #f5f1ed; height: 8px; border-radius: 4px; overflow: hidden;">
+							<div style="background: #ff6b6b; height: 100%; width: ${percentage}%; border-radius: 4px;"></div>
+						</div>
+					</div>
+				`;
+			}).join('');
+	}		
+		function calculateTotalSavings(startDate) {
+			const transactions = getTransactions();
+			const start = new Date(startDate);
+			
+			// Sum opp all sparing siden startdato
+			const allIncome = transactions.income.filter(t => new Date(t.date) >= start);
+			const allExpenses = transactions.expenses.filter(t => new Date(t.date) >= start);
+			
+			const income = allIncome.reduce((sum, t) => sum + t.amount, 0);
+			const expenses = allExpenses.reduce((sum, t) => sum + t.amount, 0);
+			
+			return income - expenses;
+		}
+	
+		function openAddGoalModal() {
+			const name = prompt('Navn på sparemål (f.eks. Ny iPhone)');
+			if (!name) return;
+			const target = parseFloat(prompt('Målbeløp i kr', '10000')) || 0;
+			addGoal({ name, target, startDate: new Date().toISOString(), id: Date.now() });
+		}
+
+		function getGoals() {
 				const raw = localStorage.getItem('goals');
 				return raw ? JSON.parse(raw) : [];
 			}
 
 			function saveGoals(goals) {
 				localStorage.setItem('goals', JSON.stringify(goals));
+			}
+
+			function deleteGoal(index) {
+				const goals = getGoals();
+				goals.splice(index, 1);
+				saveGoals(goals);
+				renderGoals();
 			}
 
 			function addGoal(goal) {
@@ -1462,8 +1661,10 @@
 						`;
 						return;
 					}
-				goals.forEach(g => {
-					const percent = g.target > 0 ? Math.round((g.saved / g.target) * 100) : 0;
+				goals.forEach((g, index) => {
+					const actualSaved = calculateTotalSavings(g.startDate || '2000-01-01T00:00:00.000Z');
+					const displayAmount = Math.max(0, actualSaved);
+					const percent = g.target > 0 ? Math.round((displayAmount / g.target) * 100) : 0;
 					const card = document.createElement('div');
 					card.className = 'goal-card';
 					card.innerHTML = `
@@ -1471,11 +1672,16 @@
 							<div style="width:44px;height:44px;border-radius:8px;background:#e8e4e0;display:flex;align-items:center;justify-content:center">🎯</div>
 							<div class="goal-meta">
 								<div style="font-weight:700;color:#2d6a4f">${g.name}</div>
-								<div style="font-size:0.9rem;color:#999">Spart: ${formatNumber(g.saved)} kr</div>
+								<div style="font-size:0.9rem;color:#999">Spart: ${formatNumber(displayAmount)} kr</div>
 								<div class="goal-progress-bar"><div class="goal-progress-fill" style="width:${percent}%"></div></div>
 							</div>
 						</div>
-						<div style="text-align:right;min-width:76px">
+						<div style="text-align:right;min-width:76px;display:flex;flex-direction:column;align-items:flex-end;gap:0.25rem;">
+							<button class="btn-delete" onclick="deleteGoal(${index})" title="Slett sparemål">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+									<path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"/>
+								</svg>
+							</button>
 							<div style="font-weight:700;color:#2d6a4f">${percent}%</div>
 							<div style="font-size:0.9rem;color:#999">Mål: ${formatNumber(g.target)} kr</div>
 						</div>
