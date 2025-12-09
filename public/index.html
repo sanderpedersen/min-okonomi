@@ -847,14 +847,12 @@
 						<circle cx="12" cy="12" r="10" fill="#2d6a4f"/>
 						<text x="12" y="14" text-anchor="middle" fill="white" font-size="10" font-weight="bold">🌱</text>
 					</svg>
-					Min økonomi
-				</div>
-			</header>				<div class="banner">
+				Min økonomi
+			</div>
+		</header>				<div class="banner">
 					<h2>Ta kontroll over økonomien din 👕</h2>
 					<p>Lær å spare smart, hold oversikt over pengene, og nå drømmene dine raskere.</p>
-				</div>
-
-				<div class="features">
+				</div>				<div class="features">
 					<div class="feature-card" onclick="showPage('regneark')">
 						<div class="feature-icon">
 							<svg viewBox="0 0 24 24" fill="white" style="width: 70%; height: 70%;">
@@ -944,7 +942,7 @@
 					</div>
 					<div class="feature-content">
 						<h3>Spillkontroll</h3>
-						<p>Spill og lær om økonomi på en morsom måte.</p>
+						<p>Logg pengespill og få viktig informasjon om ansvarlig spilling.</p>
 					</div>
 					<div class="feature-arrow">›</div>
 				</div>
@@ -981,8 +979,46 @@
 		</div>
 
 		<div style="background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem;">
-			<h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: #333;">Oppdrag alle funksjonene våre</h2>
-			<p style="color: #666; line-height: 1.6;">Vi tilbyr verktøy som hjelper deg å ta kontroll over økonomien din, spare smart og nå dine økonomiske mål.</p>
+			<h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: #2d6a4f;">💰 Velkommen til Min økonomi</h2>
+			<p style="color: #666; line-height: 1.7; margin-bottom: 1.5rem;">
+				Min økonomi er en gratis nettside som hjelper deg å ta kontroll over pengene dine. Alt lagres lokalt på din enhet - dine data forblir private og trygge.
+			</p>
+			
+			<h3 style="font-size: 1.2rem; margin: 1.5rem 0 1rem 0; color: #333;">📊 Hva vi tilbyr:</h3>
+			
+			<div style="background: #f8f9fa; border-left: 4px solid #2d6a4f; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem;">
+				<h4 style="color: #2d6a4f; margin: 0 0 0.5rem 0; font-weight: 600;">🧮 Regneark</h4>
+				<p style="color: #666; line-height: 1.6; margin: 0;">
+					Hold styr på pengene dine ved å logge inntekter og utgifter. Enkelt å bruke og gir deg full oversikt over din økonomi.
+				</p>
+			</div>
+			
+			<div style="background: #f8f9fa; border-left: 4px solid #ff6b6b; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem;">
+				<h4 style="color: #ff6b6b; margin: 0 0 0.5rem 0; font-weight: 600;">📈 Statistikk</h4>
+				<p style="color: #666; line-height: 1.6; margin: 0;">
+					Få oversikt over hvor pengene dine går med visuelle grafer og kategorier. Se trender og finn områder hvor du kan spare.
+				</p>
+			</div>
+			
+			<div style="background: #f8f9fa; border-left: 4px solid #4ecdc4; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem;">
+				<h4 style="color: #4ecdc4; margin: 0 0 0.5rem 0; font-weight: 600;">📚 Lær om sparing</h4>
+				<p style="color: #666; line-height: 1.6; margin: 0;">
+					Få tips og råd for bedre økonomi. Lær hvordan du kan spare mer, investere smart og nå dine økonomiske mål.
+				</p>
+			</div>
+			
+			<div style="background: #f8f9fa; border-left: 4px solid #e63946; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem;">
+				<h4 style="color: #e63946; margin: 0 0 0.5rem 0; font-weight: 600;">🎰 Spillkontroll</h4>
+				<p style="color: #666; line-height: 1.6; margin: 0;">
+					Hold oversikt over pengespill-utgifter og få viktig informasjon om ansvarlig spilling og hjelperessurser.
+				</p>
+			</div>
+			
+			<div style="background: #e8f5e9; border-radius: 8px; padding: 1.2rem; margin-top: 1.5rem;">
+				<p style="color: #2e7d32; line-height: 1.7; margin: 0; font-weight: 500;">
+					🔒 Alt lagres lokalt på din enhet. Vi sender ingen data til servere - din økonomi er privat og trygg!
+				</p>
+			</div>
 		</div>
 	</div>
 	<!-- Spillkontroll Page -->
@@ -1010,72 +1046,128 @@
 			<div style="width: 48px;"></div>
 		</div>
 
-		<div style="background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem;">
-			<h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: #333;">Vær bevisst på pengespill</h2>
-			<p style="color: #666; line-height: 1.6;">Gambling kan være morsomt, men det er viktig å forstå risikoen. Her finner du informasjon og tips for å bevare kontroll over økonomien din.</p>
+		<!-- Tab meny -->
+		<div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; background: white; border-radius: 12px; padding: 0.5rem;">
+			<button onclick="switchGamblingTab('info')" id="gambling-info-tab" class="gambling-tab active" style="flex: 1; padding: 0.75rem; background: #e63946; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+				⚠️ Viktig info
+			</button>
+			<button onclick="switchGamblingTab('log')" id="gambling-log-tab" class="gambling-tab" style="flex: 1; padding: 0.75rem; background: #f0f0f0; color: #666; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+				📝 Logg utgifter
+			</button>
 		</div>
 
-		<!-- Viktige faktaer -->
-		<div style="background: #fff8e1; border-left: 4px solid #ff9800; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem;">
-			<h3 style="color: #f57f17; margin-bottom: 0.8rem; font-weight: 600;">⚠️ Viktige fakta om gambling</h3>
-			<ul style="color: #666; line-height: 1.8; margin: 0; padding-left: 1.2rem;">
-				<li>Kasinoer og spilleautomater har alltid fordel over spillerne</li>
-				<li>Gevinster er helt basert på tilfeldighet - ingen strategi garanterer at du vinner</li>
-				<li>Jo mer du spiller, jo større er sjansen for å tape penger</li>
-				<li>Det er lett å underestimere hvor mye du bruker</li>
-			</ul>
-		</div>
+		<!-- Info Tab Content -->
+		<div id="gambling-info-content" class="gambling-tab-content">
+			<!-- Informasjon om pengespill -->
+			<div style="background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem;">
+				<h2 style="font-size: 1.3rem; margin-bottom: 1rem; color: #e63946;">⚠️ Om pengespill</h2>
+				
+				<div style="background: #ffebee; border-left: 4px solid #e63946; border-radius: 8px; padding: 1.2rem; margin-bottom: 1.5rem;">
+					<h3 style="color: #c62828; margin: 0 0 0.8rem 0; font-weight: 600;">Viktig å vite</h3>
+					<p style="color: #666; line-height: 1.6; margin: 0 0 0.5rem 0;">Pengespill kan være underholdende, men det er viktig å være klar over risikoene:</p>
+					<ul style="color: #666; line-height: 1.8; margin: 0.5rem 0 0 1.2rem; padding: 0;">
+						<li>På lang sikt taper spillere alltid penger</li>
+						<li>Pengespill kan utvikle seg til avhengighet</li>
+						<li>Det kan føre til økonomiske problemer</li>
+						<li>Det kan påvirke mental helse negativt</li>
+					</ul>
+				</div>
 
-		<!-- Smarte tips -->
-		<div style="background: #e8f5e9; border-left: 4px solid #4caf50; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem;">
-			<h3 style="color: #2e7d32; margin-bottom: 0.8rem; font-weight: 600;">✅ Smarte tips for spillkontroll</h3>
-			<div style="color: #666;">
-				<div style="margin-bottom: 1rem;">
-					<strong>🎯 Sett grenser</strong>
-					<p style="margin: 0.3rem 0 0 0; font-size: 0.9rem;">Bestem på forhånd hvor mye du kan bruke og hvor lenge du skal spille</p>
+				<div style="background: #e8f5e9; border-left: 4px solid #4caf50; border-radius: 8px; padding: 1.2rem; margin-bottom: 1.5rem;">
+					<h3 style="color: #2e7d32; margin: 0 0 0.8rem 0; font-weight: 600;">💡 Råd for ansvarlig spilling</h3>
+					<ul style="color: #666; line-height: 1.8; margin: 0; padding: 0 0 0 1.2rem;">
+						<li>Sett et budsjett og hold deg til det</li>
+						<li>Aldri spill for penger du ikke har råd til å tape</li>
+						<li>Ta pauser og sett tidsgrenser</li>
+						<li>Spill aldri under påvirkning</li>
+						<li>Se på spilling som underholdning, ikke inntekt</li>
+						<li>Hold oversikt over hvor mye du bruker (som her!)</li>
+					</ul>
 				</div>
-				<div style="margin-bottom: 1rem;">
-					<strong>💰 Bruk bare underskuddfond</strong>
-					<p style="margin: 0.3rem 0 0 0; font-size: 0.9rem;">Spill bare med penger du ikke trenger til noe viktig</p>
-				</div>
-				<div style="margin-bottom: 1rem;">
-					<strong>⏰ Ta pauser</strong>
-					<p style="margin: 0.3rem 0 0 0; font-size: 0.9rem;">Spill aldri når du er trøtt, stresset eller lei deg</p>
-				</div>
-				<div style="margin-bottom: 1rem;">
-					<strong>🚫 Aldri låne for å spille</strong>
-					<p style="margin: 0.3rem 0 0 0; font-size: 0.9rem;">Lån eller kredittkort skal aldri brukes til gambling</p>
-				</div>
-				<div>
-					<strong>📊 Følg med på utgavene</strong>
-					<p style="margin: 0.3rem 0 0 0; font-size: 0.9rem;">Logg alle pengespill i regnskapet ditt for å ha oversikt</p>
-				</div>
+
+				<div style="background: #fff3e0; border-left: 4px solid #ff9800; border-radius: 8px; padding: 1.2rem; margin-bottom: 1.5rem;">
+					<h3 style="color: #e65100; margin: 0 0 0.8rem 0; font-weight: 600;">🚨 Varseltegn på spilleproblem</h3>
+					<p style="color: #666; line-height: 1.6; margin: 0 0 0.5rem 0;">Søk hjelp hvis du kjenner deg igjen i flere av disse:</p>
+					<ul style="color: #666; line-height: 1.8; margin: 0.5rem 0 0 1.2rem; padding: 0;">
+						<li>Du bruker mer penger enn du har råd til</li>
+						<li>Du spiller for å gjenvinne tapte penger</li>
+						<li>Du lyver om hvor mye du spiller</li>
+						<li>Du neglisj erer jobb, skole eller familie</li>
+						<li>Du føler stress, angst eller skyld</li>
+						<li>Du har lånt penger for å spille</li>
+					</ul>
+			</div>
+
+			<div style="background: #e3f2fd; border-left: 4px solid #2196F3; border-radius: 8px; padding: 1.2rem;">
+				<h3 style="color: #1565c0; margin: 0 0 0.8rem 0; font-weight: 600;">🆘 Trenger du hjelp?</h3>
+				<p style="color: #666; line-height: 1.8; margin: 0;">
+					<strong>Hjelpelinjen:</strong> 800 800 40 (gratis og anonym)<br>
+					<strong>Nettside:</strong> hjelpelinjen.no<br>
+					<strong>Chat:</strong> Tilgjengelig på hjelpelinjen.no<br><br>
+					Det er aldri for sent å søke hjelp. Du er ikke alene!
+				</p>
+			</div>
+		</div>
+	</div>		<!-- Log Tab Content -->
+		<div id="gambling-log-content" class="gambling-tab-content" style="display: none;">
+			<div style="background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;">
+				<h2 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #333;">Spill-oversikt</h2>
+				<p style="color: #666; line-height: 1.6; margin: 0;">Logg pengespill og hold oversikt over hvor mye du bruker</p>
+			</div>
+
+			<!-- Spillkategorier -->
+		<!-- Lottotipping -->
+		<div style="background: white; border-radius: 12px; padding: 1.2rem; margin-bottom: 1rem; border-left: 4px solid #ff9800;">
+			<h3 style="color: #333; margin: 0 0 0.8rem 0; font-size: 1.1rem;">🎰 Lottotipping</h3>
+			<div style="display: flex; gap: 0.5rem;">
+				<input type="number" id="lotto-input" placeholder="Beløp (kr)" style="flex: 1; padding: 0.5rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem;"/>
+				<button onclick="addGambleEntry('lotto', document.getElementById('lotto-input').value)" style="padding: 0.5rem 1rem; background-color: #ff9800; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Legg til</button>
 			</div>
 		</div>
 
-		<!-- Advarselstegn -->
-		<div style="background: #ffebee; border-left: 4px solid #f44336; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem;">
-			<h3 style="color: #c62828; margin-bottom: 0.8rem; font-weight: 600;">🚨 Advarselstegn på problemspilling</h3>
-			<p style="color: #666; font-size: 0.95rem; line-height: 1.6; margin: 0;">
-				Hvis du: tenker mye på gambling når du ikke spiller, trenger mer penger for å få samme spenning, har prøvd å slutte men ikke klarer det, eller skjuler hvor mye du spiller - søk hjelp!
-			</p>
+		<!-- Kasinoer -->
+		<div style="background: white; border-radius: 12px; padding: 1.2rem; margin-bottom: 1rem; border-left: 4px solid #e63946;">
+			<h3 style="color: #333; margin: 0 0 0.8rem 0; font-size: 1.1rem;">🎲 Kasinoer</h3>
+			<div style="display: flex; gap: 0.5rem;">
+				<input type="number" id="casino-input" placeholder="Beløp (kr)" style="flex: 1; padding: 0.5rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem;"/>
+				<button onclick="addGambleEntry('casino', document.getElementById('casino-input').value)" style="padding: 0.5rem 1rem; background-color: #e63946; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Legg til</button>
+			</div>
 		</div>
 
-		<!-- Ressurser -->
-		<div style="background: #f3e5f5; border-radius: 12px; padding: 1.2rem; margin-bottom: 1rem;">
-			<h3 style="color: #6a1b9a; margin-bottom: 0.8rem; font-weight: 600;">📞 Hjelperessurser</h3>
-			<p style="color: #666; font-size: 0.9rem; line-height: 1.6; margin: 0;">
-				<strong>Hjelpetelefonen:</strong> 22 66 56 60<br>
-				<strong>Nettstedet:</strong> www.hjelpetelefonen.no<br>
-				Du kan også snakke med en lege eller psykolog som kan hjelpe deg.
-			</p>
+		<!-- Spilleautomater -->
+		<div style="background: white; border-radius: 12px; padding: 1.2rem; margin-bottom: 1rem; border-left: 4px solid #4caf50;">
+			<h3 style="color: #333; margin: 0 0 0.8rem 0; font-size: 1.1rem;">🎯 Spilleautomater</h3>
+			<div style="display: flex; gap: 0.5rem;">
+				<input type="number" id="automater-input" placeholder="Beløp (kr)" style="flex: 1; padding: 0.5rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem;"/>
+				<button onclick="addGambleEntry('automater', document.getElementById('automater-input').value)" style="padding: 0.5rem 1rem; background-color: #4caf50; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Legg til</button>
+			</div>
 		</div>
 
-		<!-- Motivasjon -->
-		<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 1.5rem; text-align: center; color: white;">
-			<div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💪</div>
-			<h3 style="margin: 0 0 0.5rem 0;">Kontroll = Frihet</h3>
-			<p style="margin: 0; font-size: 0.95rem;">Når du kontrollerer pengespill, kontrollerer du også økonomien din og din egen framtid!</p>
+		<!-- Sportsbetting -->
+		<div style="background: white; border-radius: 12px; padding: 1.2rem; margin-bottom: 1rem; border-left: 4px solid #2196F3;">
+			<h3 style="color: #333; margin: 0 0 0.8rem 0; font-size: 1.1rem;">⚽ Sportsbetting</h3>
+			<div style="display: flex; gap: 0.5rem;">
+				<input type="number" id="sports-input" placeholder="Beløp (kr)" style="flex: 1; padding: 0.5rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem;"/>
+				<button onclick="addGambleEntry('sports', document.getElementById('sports-input').value)" style="padding: 0.5rem 1rem; background-color: #2196F3; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Legg til</button>
+			</div>
+		</div>
+
+		<!-- Pokerklubb og kortspill -->
+		<div style="background: white; border-radius: 12px; padding: 1.2rem; margin-bottom: 1.5rem; border-left: 4px solid #9c27b0;">
+			<h3 style="color: #333; margin: 0 0 0.8rem 0; font-size: 1.1rem;">🃏 Pokerklubb/Kortspill</h3>
+			<div style="display: flex; gap: 0.5rem;">
+				<input type="number" id="poker-input" placeholder="Beløp (kr)" style="flex: 1; padding: 0.5rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem;"/>
+				<button onclick="addGambleEntry('poker', document.getElementById('poker-input').value)" style="padding: 0.5rem 1rem; background-color: #9c27b0; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Legg til</button>
+			</div>
+		</div>
+
+			<!-- Liste over oppføringer -->
+			<div style="background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem;">
+				<h2 style="font-size: 1.3rem; margin-bottom: 1rem; color: #333;">📊 Dine oppføringer</h2>
+				<div id="gambling-entries-list">
+					<p style="color: #999; text-align: center; padding: 2rem;">Ingen oppføringer ennå</p>
+				</div>
+			</div>
 		</div>
 	</div>
 
@@ -1962,10 +2054,138 @@
 				const contents = document.querySelectorAll('.tab-content');
 				contents.forEach(content => content.classList.remove('active'));
 				document.getElementById(tabName + '-tab').classList.add('active');
+		}
+
+		function getGamblingEntries() {
+			const entries = localStorage.getItem('gamblingEntries');
+			return entries ? JSON.parse(entries) : [];
+		}
+
+		function switchGamblingTab(tab) {
+			// Oppdater tab knapper
+			const infoTab = document.getElementById('gambling-info-tab');
+			const logTab = document.getElementById('gambling-log-tab');
+			
+			if (tab === 'info') {
+				infoTab.style.background = '#e63946';
+				infoTab.style.color = 'white';
+				logTab.style.background = '#f0f0f0';
+				logTab.style.color = '#666';
+				document.getElementById('gambling-info-content').style.display = 'block';
+				document.getElementById('gambling-log-content').style.display = 'none';
+			} else {
+				logTab.style.background = '#2d6a4f';
+				logTab.style.color = 'white';
+				infoTab.style.background = '#f0f0f0';
+				infoTab.style.color = '#666';
+				document.getElementById('gambling-info-content').style.display = 'none';
+				document.getElementById('gambling-log-content').style.display = 'block';
+			}
+		}
+
+		function displayGamblingEntries() {
+			const entries = getGamblingEntries();
+			const container = document.getElementById('gambling-entries-list');				if (entries.length === 0) {
+					container.innerHTML = '<p style="color: #999; text-align: center; padding: 2rem;">Ingen oppføringer ennå</p>';
+					return;
+				}
+
+				const colorMap = {
+					'Lottotipping': '#ff9800',
+					'Kasino': '#e63946',
+					'Spilleautomater': '#4caf50',
+					'Sportsbetting': '#2196F3',
+					'Pokerklubb': '#9c27b0'
+				};
+
+				// Sorter etter dato (nyeste først)
+				entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+				let total = 0;
+				let html = '';
+				entries.forEach((entry, index) => {
+					total += entry.amount;
+					const date = new Date(entry.date);
+					const dateStr = date.toLocaleDateString('no-NO', { day: 'numeric', month: 'short', year: 'numeric' });
+					const timeStr = date.toLocaleTimeString('no-NO', { hour: '2-digit', minute: '2-digit' });
+					const color = colorMap[entry.type] || '#666';
+					
+					html += `
+						<div style="background: white; border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; border-left: 4px solid ${color}; display: flex; justify-content: space-between; align-items: center;">
+							<div>
+								<div style="font-weight: 600; color: #333; margin-bottom: 0.25rem;">${entry.type}</div>
+								<div style="font-size: 0.85rem; color: #666;">${dateStr} kl. ${timeStr}</div>
+							</div>
+							<div style="display: flex; align-items: center; gap: 1rem;">
+								<div style="font-weight: 700; color: #e63946; font-size: 1.1rem;">${formatNumber(entry.amount)} kr</div>
+								<button onclick="deleteGamblingEntry(${index})" style="background: #f44336; color: white; border: none; border-radius: 4px; padding: 0.4rem 0.6rem; cursor: pointer; font-size: 0.85rem;">Slett</button>
+							</div>
+						</div>
+					`;
+				});
+
+				html += `
+					<div style="background: #f8f9fa; border-radius: 8px; padding: 1rem; margin-top: 1rem; border: 2px solid #e63946;">
+						<div style="display: flex; justify-content: space-between; align-items: center;">
+							<div style="font-weight: 600; color: #333; font-size: 1.1rem;">Total brukt på spill:</div>
+							<div style="font-weight: 700; color: #e63946; font-size: 1.3rem;">${formatNumber(total)} kr</div>
+						</div>
+					</div>
+				`;
+
+				container.innerHTML = html;
+			}
+
+			function deleteGamblingEntry(index) {
+				if (!confirm('Er du sikker på at du vil slette denne oppføringen?')) {
+					return;
+				}
+				
+				const entries = getGamblingEntries();
+				entries.splice(index, 1);
+				localStorage.setItem('gamblingEntries', JSON.stringify(entries));
+				displayGamblingEntries();
+			}
+
+			function addGambleEntry(type, amount) {
+				if (!amount || amount <= 0) {
+					alert('Vennligst skriv inn et gyldig beløp');
+					return;
+				}
+
+				const categoryMap = {
+					'lotto': 'Lottotipping',
+					'casino': 'Kasino',
+					'automater': 'Spilleautomater',
+					'sports': 'Sportsbetting',
+					'poker': 'Pokerklubb'
+				};
+
+				// Hent eksisterende oppføringer
+				const entries = getGamblingEntries();
+
+				// Legg til ny oppføring
+				const newEntry = {
+					date: new Date().toISOString(),
+					amount: parseFloat(amount),
+					type: categoryMap[type] || 'Annet'
+				};
+
+				entries.push(newEntry);
+				localStorage.setItem('gamblingEntries', JSON.stringify(entries));
+
+				// Nullstill inputen
+				document.getElementById(type + '-input').value = '';
+
+				// Oppdater visningen
+				displayGamblingEntries();
 			}
 
 			// Initialiser på load
-			window.addEventListener('load', updateDisplay);
+			window.addEventListener('load', function() {
+				updateDisplay();
+				displayGamblingEntries();
+			});
 		</script>
 	</body>
 </html>
