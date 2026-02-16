@@ -1432,14 +1432,12 @@
 						</div>
 						<div class="savings-percentage" id="savings-percentage">0%</div>
 						<div class="savings-info" id="savings-info">av inntekt</div>
-						<div style="margin-bottom: 1rem; font-size: 0.9rem;">— <span id="savings-amount">+0 kr</span> fra forrige måned</div>
-						<div class="savings-tip">
-							<div class="savings-tip-title">Ingen sparing 😔</div>
-							<div>Prøv å spare minst 20% av inntekten for å bygge økonomisk trygghet.</div>
-						</div>
+					<div style="margin-bottom: 1rem; font-size: 0.9rem;"><span id="savings-amount">+0 kr</span> fra forrige måned</div>
+					<div class="savings-tip" id="savings-tip">
+						<div class="savings-tip-title" id="savings-tip-title">Ingen sparing 😔</div>
+						<div id="savings-tip-text">Prøv å spare minst 20% av inntekten for å bygge økonomisk trygghet.</div>
 					</div>
-
-					<div class="stats-row">
+				</div>					<div class="stats-row">
 						<div class="stat-card">
 							<div class="stat-label">Inntekter</div>
 							<div class="stat-amount income" id="stats-income">+0 kr</div>
@@ -1745,10 +1743,32 @@
 				}
 			}
 			
-			document.getElementById('savings-info').textContent = 'av inntekt';
-			document.getElementById('savings-amount').textContent = (savings >= 0 ? '+' : '') + formatNumber(savings) + ' kr fra forrige måned';
+		document.getElementById('savings-info').textContent = 'av inntekt';
+		const savingsAmountEl = document.getElementById('savings-amount');
+		if (savings > 0) {
+			savingsAmountEl.textContent = '+ ' + formatNumber(savings) + ' kr';
+			savingsAmountEl.style.color = 'white'; // Hvit tekst
+		} else if (savings < 0) {
+			savingsAmountEl.textContent = '− ' + formatNumber(Math.abs(savings)) + ' kr';
+			savingsAmountEl.style.color = 'white'; // Hvit tekst
+		} else {
+			savingsAmountEl.textContent = '0 kr';
+			savingsAmountEl.style.color = 'white'; // Hvit tekst
+		}
 
-			// Generer chart for siste 6 måneder
+		// Oppdater sparingstips basert på om du har spart eller ikke
+		const savingsTipTitle = document.getElementById('savings-tip-title');
+		const savingsTipText = document.getElementById('savings-tip-text');
+		
+		if (savings > 0) {
+			savingsTipTitle.textContent = 'Du har spart! 🎉';
+			savingsTipText.textContent = 'Bra jobbing! Du sparer ' + savingsRate + '% av inntekten.';
+		} else {
+			savingsTipTitle.textContent = 'Ingen sparing 😔';
+			savingsTipText.textContent = 'Du har brukt ' + Math.abs(savings) + ' kr mer enn du tjente. Prøv å redusere utgifter eller øke inntekten.';
+		}
+
+		// Generer chart for siste 6 måneder
 			generateChart();
 			
 			// Generer kategoristatistikk
